@@ -99,7 +99,6 @@
   .footer { border-top: 1px solid #2a2a2a; padding-top: 1rem; font-size: 12px; color: #444; text-align: center; margin-top: 1rem; }
   @media (max-width: 600px) { .grid2, .cal-grid, .freq-grid { grid-template-columns: 1fr; } }
 
-  .tab-pane { display: none; }
 </style>
 </head>
 <body>
@@ -108,7 +107,7 @@
   <div class="header">
     <div class="header-left">
       <p class="label">Painel de trading</p>
-      <p class="title">Futebol Virtual <span class="badge">v4.3</span></p>
+      <p class="title">Futebol Virtual <span class="badge">v5.1</span></p>
     </div>
     <div class="header-right">
       <p>5 ligas — Bet365</p>
@@ -116,22 +115,22 @@
     </div>
   </div>
 
-  <div class="tabs">
-  <button class="tab-btn t-over active" onclick="mudarAba('over', this)">Over 2.5</button>
-  <button class="tab-btn t-under " onclick="mudarAba('under', this)">Under 2.5</button>
-  <button class="tab-btn t-am " onclick="mudarAba('am', this)">Ambas Marcam</button>
-  <button class="tab-btn t-anm " onclick="mudarAba('anm', this)">Ambas Não</button>
-  <button class="tab-btn t-cv " onclick="mudarAba('cv', this)">Casa Vence</button>
-  <button class="tab-btn t-fv " onclick="mudarAba('fv', this)">Fora Vence</button>
-  <button class="tab-btn t-emp " onclick="mudarAba('emp', this)">Empate</button>
-  <button class="tab-btn t-o15 " onclick="mudarAba('o15', this)">Over 1.5</button>
-  <button class="tab-btn t-u15 " onclick="mudarAba('u15', this)">Under 1.5</button>
-  <button class="tab-btn  " onclick="mudarAba('regras', this)">Regras</button>
-  <button class="tab-btn  " onclick="mudarAba('atualizacoes', this)">Atualizações</button>
-  <button class="tab-btn t-diario " onclick="mudarAba('diario', this)">Diário</button>
+  <div class="tabs" id="main-tabs">
+    <button id="main-btn-over" class="tab-btn t-over active" onclick="trocarAba('over')">Over 2.5</button>
+    <button id="main-btn-under" class="tab-btn t-under " onclick="trocarAba('under')">Under 2.5</button>
+    <button id="main-btn-am" class="tab-btn t-am " onclick="trocarAba('am')">Ambas Marcam</button>
+    <button id="main-btn-anm" class="tab-btn t-anm " onclick="trocarAba('anm')">Ambas Não</button>
+    <button id="main-btn-cv" class="tab-btn t-cv " onclick="trocarAba('cv')">Casa Vence</button>
+    <button id="main-btn-fv" class="tab-btn t-fv " onclick="trocarAba('fv')">Fora Vence</button>
+    <button id="main-btn-emp" class="tab-btn t-emp " onclick="trocarAba('emp')">Empate</button>
+    <button id="main-btn-o15" class="tab-btn t-o15 " onclick="trocarAba('o15')">Over 1.5</button>
+    <button id="main-btn-u15" class="tab-btn t-u15 " onclick="trocarAba('u15')">Under 1.5</button>
+    <button id="main-btn-regras" class="tab-btn  " onclick="trocarAba('regras')">Regras</button>
+    <button id="main-btn-atualizacoes" class="tab-btn  " onclick="trocarAba('atualizacoes')">Atualizações</button>
+    <button id="main-btn-diario" class="tab-btn t-diario " onclick="trocarAba('diario')">Diário</button>
   </div>
 
-<div id="pane-over" class="tab-pane" style="display:block">
+  <div id="tab-content-over" style="display:block">
 <div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
       <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
       <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">2.0+</p>
@@ -196,8 +195,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-under" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-under" style="display:none">
 <div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
       <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
       <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">1.5</p>
@@ -249,8 +251,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-am" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-am" style="display:none">
 <div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
       <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
       <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">1.9 – 2.0</p>
@@ -302,8 +307,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-anm" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-anm" style="display:none">
 <p class="section-label">Máximas gráficas — % de Ambas Não Marcam por hora · 60 dias · 5 ligas</p>
     <div class="grid2">
       <div class="col">
@@ -350,8 +358,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-cv" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-cv" style="display:none">
 <div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
       <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
       <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">2.0</p>
@@ -403,8 +414,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-fv" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-fv" style="display:none">
 <p class="section-label">Máximas gráficas — % de Fora Vence por hora · 60 dias · 5 ligas</p>
     <div class="grid2">
       <div class="col">
@@ -451,8 +465,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-emp" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-emp" style="display:none">
 <p class="section-label">Máximas gráficas — % de Empate por hora · 60 dias · 5 ligas</p>
     <div class="grid2">
       <div class="col">
@@ -499,8 +516,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-o15" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-o15" style="display:none">
 <p class="section-label">Máximas gráficas — % de Over 1.5 por hora · 60 dias · 5 ligas</p>
     <div class="grid2">
       <div class="col">
@@ -547,8 +567,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-u15" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-u15" style="display:none">
 <p class="section-label">Máximas gráficas — % de Under 1.5 por hora · 60 dias · 5 ligas</p>
     <div class="grid2">
       <div class="col">
@@ -595,8 +618,11 @@
       <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
       <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
     </div>
-</div>
-<div id="pane-regras" class="tab-pane" style="display:none">
+
+  </div>
+  </div>
+
+  <div id="tab-content-regras" style="display:none">
 <p class="section-label">Regras de operação</p>
     <div class="regras-list">
       <div class="regra-item">
@@ -652,8 +678,10 @@
         <span class="regra-texto">Estratégia de martingale — a ser documentada em breve.</span>
       </div>
     </div>
-</div>
-<div id="pane-atualizacoes" class="tab-pane" style="display:none">
+  </div>
+  </div>
+
+  <div id="tab-content-atualizacoes" style="display:none">
 <p class="section-label">Calendário de atualizações</p>
     <div class="cal-grid">
       <div class="cal-card"><p class="cal-label" style="color:#fbbf24;">Todo domingo ou segunda-feira</p><p class="cal-texto">Atualizar máximas de <strong style="color:#fff;">sequências</strong> de todos os mercados ativos no painel.</p></div>
@@ -672,8 +700,10 @@
       <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Under 1.5</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
       <div class="regra-item pendente"><span class="regra-num">+</span><span class="regra-texto">Outros mercados a serem adicionados...</span></div>
     </div>
-</div>
-<div id="pane-diario" class="tab-pane" style="display:none">
+  </div>
+  </div>
+
+  <div id="tab-content-diario" style="display:none">
 <!-- Sub-abas do diário -->
     <div style="display:flex; gap:6px; margin-bottom:1.2rem; border-bottom:1px solid #2a2a2a; padding-bottom:0;">
       <button class="tab-btn d-tab active" id="d-tab-365" onclick="showDiario('bet365', this)" style="font-size:12px; padding:7px 14px;">Bet365</button>
@@ -768,50 +798,50 @@
     </div>
 
   </div>
+  </div>
 
   <div class="footer">Painel em construção · Mais mercados e regras serão adicionados</div>
-</div>
 
 </div>
 <script>
 
-function mudarAba(nome, btn) {
-  document.querySelectorAll('.tab-pane').forEach(function(p) { p.style.display = 'none'; });
-  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
-  document.getElementById('pane-' + nome).style.display = 'block';
-  btn.classList.add('active');
+var abaAtiva = 'over';
+
+function trocarAba(nome) {
+  // Esconder aba atual
+  var current = document.getElementById('tab-content-' + abaAtiva);
+  if (current) current.style.display = 'none';
+  var currentBtn = document.getElementById('main-btn-' + abaAtiva);
+  if (currentBtn) currentBtn.classList.remove('active');
+  
+  // Mostrar nova aba
+  var next = document.getElementById('tab-content-' + nome);
+  if (next) next.style.display = 'block';
+  var nextBtn = document.getElementById('main-btn-' + nome);
+  if (nextBtn) nextBtn.classList.add('active');
+  
+  abaAtiva = nome;
+  
+  // Inicializar diário se necessário
   if (nome === 'diario') {
     casaAtiva = 'bet365';
-    document.querySelectorAll('.d-tab').forEach(function(b) { b.classList.remove('active'); });
     var d365 = document.getElementById('d-tab-365');
-    if (d365) d365.classList.add('active');
+    if (d365) {
+      document.querySelectorAll('.d-tab').forEach(function(b) { b.classList.remove('active'); });
+      d365.classList.add('active');
+    }
     var fw = document.getElementById('d-form-wrap');
     var ew = document.getElementById('d-export-wrap');
     var sl = document.getElementById('d-stats-label');
     if (fw) fw.style.display = 'block';
     if (ew) ew.style.display = 'grid';
     if (sl) sl.textContent = 'Resumo geral — Bet365';
-    setTimeout(function() { renderDiario(); }, 50);
+    setTimeout(function() { if(typeof renderDiario === 'function') renderDiario(); }, 100);
   }
 }
 
-function showDiario(casa, btn) {
-  casaAtiva = casa;
-  document.querySelectorAll('.d-tab').forEach(function(b) { b.classList.remove('active'); });
-  btn.classList.add('active');
-  var isConsolidado = casa === 'consolidado';
-  var fw = document.getElementById('d-form-wrap');
-  var ew = document.getElementById('d-export-wrap');
-  var sl = document.getElementById('d-stats-label');
-  if (fw) fw.style.display = isConsolidado ? 'none' : 'block';
-  if (ew) ew.style.display = isConsolidado ? 'none' : 'grid';
-  var labels = { bet365: 'Bet365', betano: 'Betano', consolidado: 'Consolidado (Bet365 + Betano)' };
-  if (sl) sl.textContent = 'Resumo geral — ' + labels[casa];
-  renderDiario();
-}
 
-
-function showTab_old(name, btn) {
+function showTab(name, btn) {
   // Esconde todas as abas principais
   ['over','under','am','anm','cv','fv','emp','o15','u15','regras','atualizacoes','diario'].forEach(id => {
     var el = document.getElementById('tab-' + id);
@@ -840,58 +870,6 @@ function showTab_old(name, btn) {
 }
 
 // ── DIÁRIO ──────────────────────────────────────────────
-
-// Gráfico simples sem Chart.js
-function renderGrafico(dias) {
-  var canvas = document.getElementById('grafico-banca');
-  if (!canvas || dias.length === 0) return;
-  var ctx = canvas.getContext('2d');
-  var W = canvas.offsetWidth || 800;
-  var H = canvas.offsetHeight || 200;
-  canvas.width = W;
-  canvas.height = H;
-  ctx.clearRect(0, 0, W, H);
-  
-  var values = dias.map(function(d) { return d.final; });
-  var min = Math.min.apply(null, values);
-  var max = Math.max.apply(null, values);
-  var range = max - min || 1;
-  var pad = 40;
-  
-  // Grid
-  ctx.strokeStyle = '#1f1f1f';
-  ctx.lineWidth = 1;
-  for (var i = 0; i <= 4; i++) {
-    var y = pad + (H - pad*2) * i / 4;
-    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W-pad, y); ctx.stroke();
-    var val = max - range * i / 4;
-    ctx.fillStyle = '#555';
-    ctx.font = '10px sans-serif';
-    ctx.fillText('R$' + val.toFixed(0), 2, y+4);
-  }
-  
-  // Linha
-  ctx.beginPath();
-  ctx.strokeStyle = '#a78bfa';
-  ctx.lineWidth = 2;
-  dias.forEach(function(d, i) {
-    var x = pad + (W - pad*2) * i / (dias.length - 1 || 1);
-    var y = pad + (H - pad*2) * (1 - (d.final - min) / range);
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-  
-  // Pontos
-  dias.forEach(function(d, i) {
-    var x = pad + (W - pad*2) * i / (dias.length - 1 || 1);
-    var y = pad + (H - pad*2) * (1 - (d.final - min) / range);
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI*2);
-    ctx.fillStyle = d.status === 'GREEN' ? '#34d399' : '#f87171';
-    ctx.fill();
-  });
-}
-
 let casaAtiva = 'bet365';
 
 function showDiario(casa, btn) {
@@ -998,6 +976,8 @@ function calcStats(dias) {
     maiorGanho, maiorPerda, maiorBanca, totalSaques };
 }
 
+let chartInstance = null;
+
 function renderDiario() {
   let dias = [];
   let isConsolidado = casaAtiva === 'consolidado';
@@ -1076,7 +1056,42 @@ function renderDiario() {
   }
 
   // Gráfico
-  setTimeout(function() { renderGrafico(dias); }, 50);
+  const canvas = document.getElementById('grafico-banca');
+  if (!canvas) return;
+  if (chartInstance) { chartInstance.destroy(); chartInstance = null; }
+  if (dias.length === 0) return;
+
+  const labels = dias.map((d, i) => 'Dia ' + (i+1));
+  const values = dias.map(d => d.final);
+  const colors = dias.map(d => d.status === 'GREEN' ? '#34d399' : '#f87171');
+
+  chartInstance = new Chart(canvas, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Banca (R$)',
+        data: values,
+        borderColor: '#a78bfa',
+        backgroundColor: 'rgba(167,139,250,0.08)',
+        borderWidth: 2,
+        pointBackgroundColor: colors,
+        pointBorderColor: colors,
+        pointRadius: 4,
+        tension: 0.3,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#555', font: { size: 10 } }, grid: { color: '#1f1f1f' } },
+        y: { ticks: { color: '#555', font: { size: 10 }, callback: v => 'R$'+v.toLocaleString('pt-BR') }, grid: { color: '#1f1f1f' } }
+      }
+    }
+  });
 }
 
 function exportarCSV() {
