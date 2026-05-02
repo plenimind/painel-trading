@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel de Trading — Futebol Virtual</title>
+<style>
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f0f0f; color: #e8e8e8; min-height: 100vh; padding: 2rem 1rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2a2a2a; padding-bottom: 1.2rem; margin-bottom: 1.5rem; }
+  .header-left p.label { font-size: 12px; color: #888; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .header-left p.title { font-size: 26px; font-weight: 600; color: #fff; }
+  .header-right { font-size: 13px; color: #666; text-align: right; line-height: 1.8; }
+  .badge { display: inline-block; font-size: 11px; background: #1a1a2a; color: #60a5fa; border: 1px solid #2a2a4a; border-radius: 6px; padding: 3px 10px; margin-left: 10px; vertical-align: middle; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; border-bottom: 1px solid #2a2a2a; }
+  .tab-btn { padding: 9px 18px; font-size: 13px; font-weight: 600; background: transparent; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; cursor: pointer; color: #555; letter-spacing: 0.03em; margin-bottom: -1px; transition: all 0.15s; }
+  .tab-btn:hover { color: #aaa; background: #1a1a1a; }
+  .tab-btn.active { background: #1a1a1a; color: #fff; border-color: #3a3a3a; border-bottom-color: #1a1a1a; }
+  .tab-btn.t-am.active { color: #f9fafb; }
+  .tab-btn.t-anm.active { color: #38bdf8; }
+  .tab-btn.t-cv.active { color: #4ade80; }
+  .tab-btn.t-fv.active { color: #f472b6; }
+  .tab-btn.t-emp.active { color: #facc15; }
+  .tab-btn.t-o15.active { color: #f87171; }
+  .tab-btn.t-u15.active { color: #f9a8d4; }
+  /* Diário */
+  .d-input-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+  .d-input-group { display: flex; flex-direction: column; gap: 5px; }
+  .d-input-group label { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 0.06em; }
+  .d-input-group input { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 8px; padding: 10px 12px; font-size: 14px; color: #fff; width: 100%; }
+  .d-input-group input:focus { outline: none; border-color: #a78bfa; }
+  .d-btn { background: #2a1a4a; border: 1px solid #4a2a8a; border-radius: 8px; color: #a78bfa; font-size: 13px; font-weight: 600; padding: 10px 20px; cursor: pointer; width: 100%; margin-top: 4px; }
+  .d-btn:hover { background: #3a2a5a; }
+  .d-btn-danger { background: #2a0a0a; border-color: #5a1a1a; color: #f87171; }
+  .d-btn-danger:hover { background: #3a1a1a; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 1.5rem; }
+  .stat-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 0.8rem 1rem; }
+  .stat-label { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+  .stat-value { font-size: 18px; font-weight: 600; color: #fff; }
+  .stat-value.green { color: #34d399; }
+  .stat-value.red { color: #f87171; }
+  .stat-value.purple { color: #a78bfa; }
+  .d-table-wrap { background: #1a1a1a; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; overflow-x: auto; }
+  .d-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .d-table th { color: #555; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; padding: 0 8px 10px; border-bottom: 1px solid #2a2a2a; text-align: left; white-space: nowrap; }
+  .d-table td { padding: 8px 8px; border-bottom: 1px solid #1f1f1f; color: #ccc; white-space: nowrap; }
+  .d-table tr:last-child td { border-bottom: none; }
+  .d-table tr:hover td { background: #222; }
+  .pill-green { background: #001a0a; color: #34d399; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+  .pill-red { background: #2a0a0a; color: #f87171; border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 600; }
+  .d-obs-input { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #ccc; width: 120px; }
+  .chart-wrap { background: #1a1a1a; border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; position: relative; height: 220px; }
+  .tab-content { display: none; }
+  .section-label { font-size: 11px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; margin-top: 1.5rem; }
+  .section-label:first-child { margin-top: 0; }
+  .maxima-card { border-radius: 12px; padding: 0.9rem 1.1rem; border: 1px solid transparent; display: flex; align-items: center; justify-content: space-between; }
+  .card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+  .card-detail { font-size: 12px; line-height: 1.5; }
+  .card-value { font-size: 28px; font-weight: 700; margin: 0; white-space: nowrap; padding-left: 10px; }
+  .c-verde { background: #001a0a; border-color: #003a1a; }
+  .c-verde .card-label, .c-verde .card-value, .c-verde .card-detail { color: #34d399; }
+  .c-amarelo { background: #1a1200; border-color: #3a2800; }
+  .c-amarelo .card-label, .c-amarelo .card-value, .c-amarelo .card-detail { color: #fbbf24; }
+  .c-vermelho { background: #2a0a0a; border-color: #5a1a1a; }
+  .c-vermelho .card-label, .c-vermelho .card-value, .c-vermelho .card-detail { color: #f87171; }
+  .c-anomalia { background: #1a0505; border-color: #5a0000; }
+  .c-anomalia .card-label, .c-anomalia .card-value, .c-anomalia .card-detail { color: #ff4444; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 1.5rem; }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .col-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .mosaico-wrap { background: #1a1a1a; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+  .mosaico-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+  .mosaico-wrap th { color: #555; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; padding: 0 0 10px; border-bottom: 1px solid #2a2a2a; }
+  .mosaico-wrap td { padding: 10px 8px; border-bottom: 1px solid #1f1f1f; color: #ccc; }
+  .mosaico-wrap tr:last-child td { border-bottom: none; }
+  .tv { color: #34d399; font-weight: 600; }
+  .tr { color: #f87171; font-weight: 600; }
+  .ts { color: #34d399; }
+  .tc { color: #f87171; }
+  .tl { color: #888; }
+  .freq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .freq-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 0.9rem 1rem; }
+  .freq-label { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .freq-range { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .freq-desc { font-size: 12px; color: #666; line-height: 1.5; }
+  .regras-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+  .regra-item { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 12px 16px; display: flex; gap: 14px; align-items: flex-start; }
+  .regra-item.pendente { border-color: #2a2a1a; }
+  .regra-num { font-size: 13px; font-weight: 700; color: #60a5fa; min-width: 20px; margin-top: 2px; }
+  .regra-item.pendente .regra-num { color: #fbbf24; }
+  .regra-texto { font-size: 13px; color: #ccc; line-height: 1.6; }
+  .regra-item.pendente .regra-texto { color: #666; font-style: italic; }
+  .cal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1.5rem; }
+  .cal-card { background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; padding: 1rem 1.25rem; }
+  .cal-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .cal-texto { font-size: 13px; color: #ccc; line-height: 1.6; }
+  .footer { border-top: 1px solid #2a2a2a; padding-top: 1rem; font-size: 12px; color: #444; text-align: center; margin-top: 1rem; }
+  @media (max-width: 600px) { .grid2, .cal-grid, .freq-grid { grid-template-columns: 1fr; } }
+
+  .tab-pane { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-left">
+      <p class="label">Painel de trading</p>
+      <p class="title">Futebol Virtual <span class="badge">v4.3</span></p>
+    </div>
+    <div class="header-right">
+      <p>5 ligas — Bet365</p>
+      <p>20 jogos/hora · 24h · 3min/jogo</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+  <button class="tab-btn t-over active" onclick="mudarAba('over', this)">Over 2.5</button>
+  <button class="tab-btn t-under " onclick="mudarAba('under', this)">Under 2.5</button>
+  <button class="tab-btn t-am " onclick="mudarAba('am', this)">Ambas Marcam</button>
+  <button class="tab-btn t-anm " onclick="mudarAba('anm', this)">Ambas Não</button>
+  <button class="tab-btn t-cv " onclick="mudarAba('cv', this)">Casa Vence</button>
+  <button class="tab-btn t-fv " onclick="mudarAba('fv', this)">Fora Vence</button>
+  <button class="tab-btn t-emp " onclick="mudarAba('emp', this)">Empate</button>
+  <button class="tab-btn t-o15 " onclick="mudarAba('o15', this)">Over 1.5</button>
+  <button class="tab-btn t-u15 " onclick="mudarAba('u15', this)">Under 1.5</button>
+  <button class="tab-btn  " onclick="mudarAba('regras', this)">Regras</button>
+  <button class="tab-btn  " onclick="mudarAba('atualizacoes', this)">Atualizações</button>
+  <button class="tab-btn t-diario " onclick="mudarAba('diario', this)">Diário</button>
+  </div>
+
+<div id="pane-over" class="tab-pane" style="display:block">
+<div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
+      <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
+      <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">2.0+</p>
+    </div>
+
+    <p class="section-label">Máximas gráficas — % de Over 2.5 por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">↓ Fundo de Over — entrar Over</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">1 jogo em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">5%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">2 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada Over</p></div><p class="card-value">10%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">3–4 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">15–20%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de Over — entrar Under</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">17+ jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">85%+</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">16 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada Under</p></div><p class="card-value">80%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">14–15 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">70–75%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Over 2.5 · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">Sequência SEM Over 2.5 → Entrar Over</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Over — reversão praticamente certa</p></div><p class="card-value">13–14</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Over</p></div><p class="card-value">10–12</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">7–9</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">15+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Over 2.5 → Entrar Under</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Under — reversão praticamente certa</p></div><p class="card-value">9</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Under</p></div><p class="card-value">7–8</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 6</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">10+</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Lógica de movimentação — mosaico</p>
+    <div class="mosaico-wrap">
+      <table>
+        <thead><tr><th>Linha de baixo</th><th>Linha de cima</th><th>Movimento gráfico</th></tr></thead>
+        <tbody>
+          <tr><td class="tv">Verde (Over)</td><td class="tv">Verde (Over)</td><td class="tl">→ Lateraliza</td></tr>
+          <tr><td class="tv">Verde (Over)</td><td class="tr">Vermelho (Under)</td><td class="tc">↘ Cai</td></tr>
+          <tr><td class="tr">Vermelho (Under)</td><td class="tv">Verde (Over)</td><td class="ts">↗ Sobe</td></tr>
+          <tr><td class="tr">Vermelho (Under)</td><td class="tr">Vermelho (Under)</td><td class="tl">→ Lateraliza</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-under" class="tab-pane" style="display:none">
+<div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
+      <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
+      <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">1.5</p>
+    </div>
+
+    <p class="section-label">Máximas gráficas — % de Under 2.5 por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">↓ Fundo de Under — entrar Under</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">1–2 jogos em 20 · menos de 5× em 60d<br>Média: ~3× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">5–10%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">3 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada Under</p></div><p class="card-value">15%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">6–7 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">30–35%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de Under — entrar Over</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">19–20 jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">95%+</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">18 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada Over</p></div><p class="card-value">90%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">16–17 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">80–85%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Under 2.5 · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">Sequência SEM Under 2.5 → Entrar Under</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Under — reversão praticamente certa</p></div><p class="card-value">9</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Under</p></div><p class="card-value">7–8</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 6</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">10+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Under 2.5 → Entrar Over</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Over — reversão praticamente certa</p></div><p class="card-value">13–14</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Over</p></div><p class="card-value">10–12</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">7–9</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">15+</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-am" class="tab-pane" style="display:none">
+<div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
+      <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
+      <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">1.9 – 2.0</p>
+    </div>
+
+    <p class="section-label">Máximas gráficas — % de Ambas Marcam por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">↓ Fundo de AM — entrar Ambas Marcam</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">0–1 jogo em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">0–5%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">2 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada AM</p></div><p class="card-value">10%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">3–4 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">15–20%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de AM — entrar Ambas Não Marcam</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">17–18 jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">85–90%+</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">16 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada ANM</p></div><p class="card-value">80%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">14–15 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">70–75%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Ambas Marcam · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">Sequência SEM Ambas Marcam → Entrar AM</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar AM — reversão praticamente certa</p></div><p class="card-value">11</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada AM</p></div><p class="card-value">9–10</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 8</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">12+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Ambas Marcam → Entrar ANM</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar ANM — reversão praticamente certa</p></div><p class="card-value">12</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada ANM</p></div><p class="card-value">10–11</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 9</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">13+</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-anm" class="tab-pane" style="display:none">
+<p class="section-label">Máximas gráficas — % de Ambas Não Marcam por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">↓ Fundo de ANM — entrar Ambas Não Marcam</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">1 jogo em 20 · menos de 5× em 60d<br>Média: ~3× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">5%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">2–3 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada ANM</p></div><p class="card-value">10–15%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">4–5 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">20–25%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de ANM — entrar Ambas Marcam</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">18–19 jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">90–95%+</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">17 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada AM</p></div><p class="card-value">85%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">15–16 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">75–80%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Ambas Não Marcam · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#34d399;">Sequência SEM Ambas Não Marcam → Entrar ANM</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar ANM — reversão praticamente certa</p></div><p class="card-value">12</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada ANM</p></div><p class="card-value">10–11</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 9</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">13+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Ambas Não Marcam → Entrar AM</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar AM — reversão praticamente certa</p></div><p class="card-value">11</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada AM</p></div><p class="card-value">9–10</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 8</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">12+</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-cv" class="tab-pane" style="display:none">
+<div style="background:#1a1200; border:1px solid #3a2800; border-radius:10px; padding:0.8rem 1.2rem; margin-bottom:1.2rem; display:flex; align-items:center; justify-content:space-between;">
+      <p style="font-size:12px; color:#fbbf24; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; margin:0;">Odd média do mercado</p>
+      <p style="font-size:26px; font-weight:700; color:#fbbf24; margin:0;">2.0</p>
+    </div>
+
+    <p class="section-label">Máximas gráficas — % de Casa Vence por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#4ade80;">↓ Fundo de Casa Vence — entrar Casa Vence</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">0–1 jogo em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">0–5%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">2–3 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada CV</p></div><p class="card-value">10–15%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">4–5 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">20–25%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de Casa Vence — entrar contra</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">15–16 jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">75–80%+</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">14 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada contra</p></div><p class="card-value">70%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">12–13 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">60–65%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Casa Vence · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#4ade80;">Sequência SEM Casa Vence → Entrar CV</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar CV — reversão praticamente certa</p></div><p class="card-value">16–18</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada CV</p></div><p class="card-value">13–15</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 12</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">19+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Casa Vence → Entrar contra</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar contra CV — reversão praticamente certa</p></div><p class="card-value" style="font-size:16px;">A levantar</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">A levantar</p></div><p class="card-value" style="font-size:16px;">—</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">A levantar</p></div><p class="card-value" style="font-size:16px;">—</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">A levantar</p></div><p class="card-value" style="font-size:16px;">—</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-fv" class="tab-pane" style="display:none">
+<p class="section-label">Máximas gráficas — % de Fora Vence por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#f472b6;">↓ Fundo de Fora Vence — entrar Fora Vence</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">0–1 jogo em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">0–5%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">2 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada FV</p></div><p class="card-value">10%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">4–5 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">20–25%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de Fora Vence — entrar contra</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">14–15 jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">70–75%+</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">13 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada contra</p></div><p class="card-value">65%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">11–12 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">55–60%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Fora Vence · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#f472b6;">Sequência SEM Fora Vence → Entrar FV</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar FV — reversão praticamente certa</p></div><p class="card-value">17–18</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada FV</p></div><p class="card-value">15–16</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 14</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">19+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Fora Vence → Entrar contra</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar contra FV — reversão praticamente certa</p></div><p class="card-value" style="font-size:16px;">A levantar</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">A levantar</p></div><p class="card-value" style="font-size:16px;">—</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">A levantar</p></div><p class="card-value" style="font-size:16px;">—</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">A levantar</p></div><p class="card-value" style="font-size:16px;">—</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-emp" class="tab-pane" style="display:none">
+<p class="section-label">Máximas gráficas — % de Empate por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#facc15;">↓ Fundo de Empate — entrar Empate</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">0 jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">0%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">1 jogo em 20<br>Média: ~4× em 60 dias · Preparar entrada Empate</p></div><p class="card-value">5%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">2–3 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">10–15%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de Empate — entrar contra</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">11–12 jogos em 20 · menos de 5× em 60d<br>Média: ~2× em 60 dias · Reversão praticamente certa</p></div><p class="card-value">55–60%+</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">10 jogos em 20<br>Média: ~4× em 60 dias · Preparar entrada contra</p></div><p class="card-value">50%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">8–9 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">40–45%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Empate · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#facc15;">Sequência SEM Empate → Entrar Empate</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Empate — reversão praticamente certa</p></div><p class="card-value">22–27</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Empate</p></div><p class="card-value">19–21</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 18</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">28+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Empate → Entrar contra</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar contra Empate — reversão praticamente certa</p></div><p class="card-value">6</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada contra Empate</p></div><p class="card-value">5</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 4</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">7+</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-o15" class="tab-pane" style="display:none">
+<p class="section-label">Máximas gráficas — % de Over 1.5 por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↓ Fundo de Over 1.5 — entrar Over 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">3–4 jogos em 20 · menos de 5× em 60d<br>Reversão praticamente certa</p></div><p class="card-value">15–20%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">5–6 jogos em 20<br>Preparar entrada Over 1.5</p></div><p class="card-value">25–30%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">7–8 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">35–40%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de Over 1.5 — entrar Under 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">19–20 jogos em 20 · menos de 5× em 60d<br>Reversão praticamente certa</p></div><p class="card-value">95–100%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">18 jogos em 20<br>Preparar entrada Under 1.5</p></div><p class="card-value">90%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">16–17 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">80–85%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Over 1.5 · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência SEM Over 1.5 → Entrar Over 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Over 1.5 — reversão praticamente certa</p></div><p class="card-value">7</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Over 1.5</p></div><p class="card-value">5–6</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 4</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">8+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Over 1.5 → Entrar Under 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Under 1.5 — reversão praticamente certa</p></div><p class="card-value">18–20</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Under 1.5</p></div><p class="card-value">14–17</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 13</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">21+</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-u15" class="tab-pane" style="display:none">
+<p class="section-label">Máximas gráficas — % de Under 1.5 por hora · 60 dias · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#f9a8d4;">↓ Fundo de Under 1.5 — entrar Under 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Fundo raro</p><p class="card-detail">0 jogos em 20 · menos de 5× em 60d<br>Reversão praticamente certa</p></div><p class="card-value">0%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de fundo</p><p class="card-detail">1–2 jogos em 20<br>Preparar entrada Under 1.5</p></div><p class="card-value">5–10%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Fundo recorrente</p><p class="card-detail">3–4 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">15–20%</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">↑ Topo de Under 1.5 — entrar Over 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Topo raro</p><p class="card-detail">11–12 jogos em 20 · menos de 5× em 60d<br>Reversão praticamente certa</p></div><p class="card-value">55–60%</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal de topo</p><p class="card-detail">10 jogos em 20<br>Preparar entrada Over 1.5</p></div><p class="card-value">50%</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Topo recorrente</p><p class="card-detail">8–9 jogos em 20 · mais de 5× em 60d</p></div><p class="card-value">40–45%</p></div>
+      </div>
+    
+    <div style="background:#1a0505; border:1px solid #5a0000; border-radius:12px; padding:0.9rem 1.2rem; margin-top:-6px; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <p style="font-size:11px; font-weight:600; color:#ff4444; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:5px;">🚨 Anomalia gráfica</p>
+        <p style="font-size:12px; color:#ff4444; line-height:1.5;">Gráfico ultrapassa topo raro (acima) ou cai abaixo do fundo raro (abaixo)<br>Sair do mercado imediatamente — não insistir em martingale</p>
+      </div>
+    </div>
+
+    <p class="section-label">Máximas de sequências — Under 1.5 · 1920 jogos · 5 ligas</p>
+    <div class="grid2">
+      <div class="col">
+        <p class="col-title" style="color:#f9a8d4;">Sequência SEM Under 1.5 → Entrar Under 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Under 1.5 — reversão praticamente certa</p></div><p class="card-value">18–20</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Under 1.5</p></div><p class="card-value">14–17</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 13</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">21+</p></div>
+      </div>
+      <div class="col">
+        <p class="col-title" style="color:#f87171;">Sequência COM Under 1.5 → Entrar Over 1.5</p>
+        <div class="maxima-card c-verde"><div><p class="card-label">Raro</p><p class="card-detail">Entrar Over 1.5 — reversão praticamente certa</p></div><p class="card-value">7</p></div>
+        <div class="maxima-card c-amarelo"><div><p class="card-label">Pré-sinal</p><p class="card-detail">Preparar entrada Over 1.5</p></div><p class="card-value">5–6</p></div>
+        <div class="maxima-card c-vermelho"><div><p class="card-label">Recorrente</p><p class="card-detail">Sequência comum, observar</p></div><p class="card-value">até 4</p></div>
+        <div class="maxima-card c-anomalia"><div><p class="card-label">🚨 Anomalia</p><p class="card-detail">Sair do mercado — não insistir em martingale</p></div><p class="card-value">8+</p></div>
+      </div>
+    </div>
+
+    <p class="section-label">Escala de frequência histórica (60 dias)</p>
+    <div class="freq-grid">
+      <div class="freq-card"><p class="freq-label">Raro</p><p class="freq-range">Menos de 5×</p><p class="freq-desc">Possível, improvável de sustentar</p></div>
+      <div class="freq-card"><p class="freq-label">Probabilidade média</p><p class="freq-range">5 a 10×</p><p class="freq-desc">Acontece com regularidade</p></div>
+      <div class="freq-card"><p class="freq-label">Frequente</p><p class="freq-range">Mais de 10×</p><p class="freq-desc">Acontece muito — alta confiança</p></div>
+    </div>
+</div>
+<div id="pane-regras" class="tab-pane" style="display:none">
+<p class="section-label">Regras de operação</p>
+    <div class="regras-list">
+      <div class="regra-item">
+        <span class="regra-num">1</span>
+        <span class="regra-texto"><strong style="color:#fff;">Sessões limitadas.</strong> Operar entre 1 e 2 sessões por dia, com no máximo 1 hora por sessão. Disciplina de tempo é disciplina de resultado.</span>
+      </div>
+      <div class="regra-item">
+        <span class="regra-num">2</span>
+        <span class="regra-texto"><strong style="color:#fff;">Limite de depósito diário: R$ 50.</strong> Não ultrapassar esse valor em nenhuma circunstância, independente do momento ou da oportunidade.</span>
+      </div>
+      <div class="regra-item">
+        <span class="regra-num">3</span>
+        <span class="regra-texto"><strong style="color:#fff;">Seja paciente. Não perder é ganhar.</strong> A meta é terminar o mês no positivo — mesmo 1 ou 2% já é vitória. Consistência supera agressividade.</span>
+      </div>
+      <div class="regra-item" style="border-color:#5a1a1a;">
+        <span class="regra-num" style="color:#f87171;">4</span>
+        <span class="regra-texto"><strong style="color:#f87171;">Stop imediato após 1 loss.</strong> Um loss no dia = encerrar a sessão. Desligar o computador. Sem exceções, sem "recuperação", sem segunda chance no mesmo dia.</span>
+      </div>
+      <div class="regra-item" style="border-color:#5a1a1a;">
+        <span class="regra-num" style="color:#f87171;">5</span>
+        <span class="regra-texto"><strong style="color:#f87171;">Não operar com dados incompletos.</strong> Se o sistema não estiver coletando as informações dos jogos adequadamente, não entrar. Sem informação confiável, não há análise possível.</span>
+      </div>
+    </div>
+
+    <p class="section-label" style="margin-top:2rem;">Regras de entrada — análise técnica</p>
+    <div class="regras-list">
+      <div class="regra-item">
+        <span class="regra-num">1</span>
+        <span class="regra-texto">Verificar onde o gráfico está em relação às máximas históricas. Fundo recorrente = zona de atenção para entrada. Topo recorrente = zona de atenção para contra-entrada.</span>
+      </div>
+      <div class="regra-item">
+        <span class="regra-num">2</span>
+        <span class="regra-texto">Verde à frente na linha de baixo do mosaico = suporte. Dificulta queda adicional. Sem verde à frente = pode lateralizar — esperar.</span>
+      </div>
+      <div class="regra-item">
+        <span class="regra-num">3</span>
+        <span class="regra-texto">Entrar antes da confirmação total — o algoritmo não é 100% previsível e pode dar resultados falsos antes de reverter.</span>
+      </div>
+      <div class="regra-item">
+        <span class="regra-num">4</span>
+        <span class="regra-texto">O gráfico busca topos e fundos o dia todo. Nunca tentar pegar o topo ou fundo raro — operar sempre na antecipação da reversão antes dos extremos históricos.</span>
+      </div>
+      <div class="regra-item" style="border-color:#5a1a1a;">
+        <span class="regra-num" style="color:#f87171;">5</span>
+        <span class="regra-texto"><strong style="color:#f87171;">Anomalia de sequência.</strong> Quando uma sequência ultrapassa o máximo histórico registrado (1920 jogos) = sair do mercado imediatamente e não insistir em martingale. O algoritmo está em comportamento fora do padrão histórico.</span>
+      </div>
+      <div class="regra-item" style="border-color:#5a1a1a;">
+        <span class="regra-num" style="color:#f87171;">6</span>
+        <span class="regra-texto"><strong style="color:#f87171;">Anomalia gráfica.</strong> Quando o gráfico ultrapassa o topo raro histórico (acima) ou cai abaixo do fundo raro histórico (abaixo) = sair do mercado imediatamente e não insistir em martingale. Equivalente gráfico da anomalia de sequência.</span>
+      </div>
+      <div class="regra-item pendente">
+        <span class="regra-num">7</span>
+        <span class="regra-texto">Estratégia de martingale — a ser documentada em breve.</span>
+      </div>
+    </div>
+</div>
+<div id="pane-atualizacoes" class="tab-pane" style="display:none">
+<p class="section-label">Calendário de atualizações</p>
+    <div class="cal-grid">
+      <div class="cal-card"><p class="cal-label" style="color:#fbbf24;">Todo domingo ou segunda-feira</p><p class="cal-texto">Atualizar máximas de <strong style="color:#fff;">sequências</strong> de todos os mercados ativos no painel.</p></div>
+      <div class="cal-card"><p class="cal-label" style="color:#60a5fa;">Todo dia 1 · a cada 30 dias</p><p class="cal-texto">Atualizar máximas <strong style="color:#fff;">gráficas</strong> de topos e fundos de todos os mercados ativos.</p></div>
+    </div>
+    <p class="section-label">Mercados ativos</p>
+    <div class="regras-list">
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Over 2.5</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Under 2.5</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Ambas Marcam</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Ambas Não Marcam</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Casa Vence</strong> — gráfico documentado · sequência COM a levantar · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Fora Vence</strong> — gráfico documentado · sequência COM a levantar · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Empate</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Over 1.5</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
+      <div class="regra-item"><span class="regra-num" style="color:#34d399;">✓</span><span class="regra-texto"><strong style="color:#fff;">Under 1.5</strong> — gráfico e sequências documentados · 5 ligas · 60 dias</span></div>
+      <div class="regra-item pendente"><span class="regra-num">+</span><span class="regra-texto">Outros mercados a serem adicionados...</span></div>
+    </div>
+</div>
+<div id="pane-diario" class="tab-pane" style="display:none">
+<!-- Sub-abas do diário -->
+    <div style="display:flex; gap:6px; margin-bottom:1.2rem; border-bottom:1px solid #2a2a2a; padding-bottom:0;">
+      <button class="tab-btn d-tab active" id="d-tab-365" onclick="showDiario('bet365', this)" style="font-size:12px; padding:7px 14px;">Bet365</button>
+      <button class="tab-btn d-tab" id="d-tab-bno" onclick="showDiario('betano', this)" style="font-size:12px; padding:7px 14px;">Betano</button>
+      <button class="tab-btn d-tab" id="d-tab-con" onclick="showDiario('consolidado', this)" style="font-size:12px; padding:7px 14px;">Consolidado</button>
+    </div>
+
+    <!-- Formulário de registro (Bet365 e Betano) -->
+    <div id="d-form-wrap">
+      <p class="section-label">Registrar dia</p>
+      <div style="background:#1a1a1a; border:1px solid #2a2a2a; border-radius:12px; padding:1.2rem; margin-bottom:1.5rem;">
+        <div class="d-input-row">
+          <div class="d-input-group">
+            <label>Data</label>
+            <input type="date" id="d-data">
+          </div>
+          <div class="d-input-group">
+            <label>Valor inicial (R$)</label>
+            <input type="number" id="d-inicial" placeholder="0,00" step="0.01">
+          </div>
+          <div class="d-input-group">
+            <label>Valor final (R$)</label>
+            <input type="number" id="d-final" placeholder="0,00" step="0.01">
+          </div>
+        </div>
+        <div class="d-input-row">
+          <div class="d-input-group">
+            <label>Depósito (R$)</label>
+            <input type="number" id="d-deposito" placeholder="0,00" step="0.01">
+          </div>
+          <div class="d-input-group">
+            <label>Saque (R$)</label>
+            <input type="number" id="d-saque" placeholder="0,00" step="0.01">
+          </div>
+          <div class="d-input-group">
+            <label>Observação</label>
+            <input type="text" id="d-obs" placeholder="ex: 1 semana, saque...">
+          </div>
+        </div>
+        <button class="d-btn" onclick="registrarDia()">Registrar dia</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <p class="section-label" id="d-stats-label">Resumo geral — Bet365</p>
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card"><p class="stat-label">Banca atual</p><p class="stat-value purple" id="st-banca">R$ —</p></div>
+      <div class="stat-card"><p class="stat-label">Ganho total</p><p class="stat-value" id="st-ganho">R$ —</p></div>
+      <div class="stat-card"><p class="stat-label">Retorno total</p><p class="stat-value" id="st-retorno">—</p></div>
+      <div class="stat-card"><p class="stat-label">Dias operados</p><p class="stat-value" id="st-dias">—</p></div>
+      <div class="stat-card"><p class="stat-label">Greens</p><p class="stat-value green" id="st-greens">—</p></div>
+      <div class="stat-card"><p class="stat-label">Reds</p><p class="stat-value red" id="st-reds">—</p></div>
+      <div class="stat-card"><p class="stat-label">Média/dia (R$)</p><p class="stat-value" id="st-media-val">—</p></div>
+      <div class="stat-card"><p class="stat-label">Média/dia (%)</p><p class="stat-value" id="st-media-pct">—</p></div>
+      <div class="stat-card"><p class="stat-label">Maior ganho dia</p><p class="stat-value green" id="st-maior-ganho">—</p></div>
+      <div class="stat-card"><p class="stat-label">Maior perda dia</p><p class="stat-value red" id="st-maior-perda">—</p></div>
+      <div class="stat-card"><p class="stat-label">Maior banca</p><p class="stat-value" id="st-maior-banca">—</p></div>
+      <div class="stat-card"><p class="stat-label">Total sacado</p><p class="stat-value" id="st-saques">—</p></div>
+    </div>
+
+    <p class="section-label">Evolução da banca</p>
+    <div class="chart-wrap">
+      <canvas id="grafico-banca" role="img" aria-label="Gráfico de evolução da banca"></canvas>
+    </div>
+
+    <p class="section-label">Histórico de dias</p>
+    <div class="d-table-wrap">
+      <table class="d-table">
+        <thead>
+          <tr>
+            <th>Dia</th>
+            <th>Data</th>
+            <th>Inicial</th>
+            <th>Final</th>
+            <th>Resultado</th>
+            <th>%</th>
+            <th>Status</th>
+            <th>Acumulado</th>
+            <th>Depósito</th>
+            <th>Saque</th>
+            <th>OBS</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="d-tbody"></tbody>
+      </table>
+    </div>
+
+    <div id="d-export-wrap" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:0.5rem;">
+      <button class="d-btn" onclick="exportarCSV()">📥 Exportar CSV (backup)</button>
+      <button class="d-btn d-btn-danger" onclick="limparDiario()">Limpar histórico desta casa</button>
+    </div>
+
+  </div>
+
+  <div class="footer">Painel em construção · Mais mercados e regras serão adicionados</div>
+</div>
+
+</div>
+<script>
+
+function mudarAba(nome, btn) {
+  document.querySelectorAll('.tab-pane').forEach(function(p) { p.style.display = 'none'; });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('pane-' + nome).style.display = 'block';
+  btn.classList.add('active');
+  if (nome === 'diario') {
+    casaAtiva = 'bet365';
+    document.querySelectorAll('.d-tab').forEach(function(b) { b.classList.remove('active'); });
+    var d365 = document.getElementById('d-tab-365');
+    if (d365) d365.classList.add('active');
+    var fw = document.getElementById('d-form-wrap');
+    var ew = document.getElementById('d-export-wrap');
+    var sl = document.getElementById('d-stats-label');
+    if (fw) fw.style.display = 'block';
+    if (ew) ew.style.display = 'grid';
+    if (sl) sl.textContent = 'Resumo geral — Bet365';
+    setTimeout(function() { renderDiario(); }, 50);
+  }
+}
+
+function showDiario(casa, btn) {
+  casaAtiva = casa;
+  document.querySelectorAll('.d-tab').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  var isConsolidado = casa === 'consolidado';
+  var fw = document.getElementById('d-form-wrap');
+  var ew = document.getElementById('d-export-wrap');
+  var sl = document.getElementById('d-stats-label');
+  if (fw) fw.style.display = isConsolidado ? 'none' : 'block';
+  if (ew) ew.style.display = isConsolidado ? 'none' : 'grid';
+  var labels = { bet365: 'Bet365', betano: 'Betano', consolidado: 'Consolidado (Bet365 + Betano)' };
+  if (sl) sl.textContent = 'Resumo geral — ' + labels[casa];
+  renderDiario();
+}
+
+
+function showTab_old(name, btn) {
+  // Esconde todas as abas principais
+  ['over','under','am','anm','cv','fv','emp','o15','u15','regras','atualizacoes','diario'].forEach(id => {
+    var el = document.getElementById('tab-' + id);
+    if (el) el.style.display = 'none';
+  });
+  // Desativa todos os botões principais (só os da barra de abas principal)
+  document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  // Mostra a aba selecionada
+  var target = document.getElementById('tab-' + name);
+  if (target) target.style.display = 'block';
+  btn.classList.add('active');
+  // Se for diário, inicializa
+  if (name === 'diario') {
+    casaAtiva = 'bet365';
+    document.querySelectorAll('.d-tab').forEach(b => b.classList.remove('active'));
+    var d365 = document.getElementById('d-tab-365');
+    if (d365) d365.classList.add('active');
+    var fw = document.getElementById('d-form-wrap');
+    var ew = document.getElementById('d-export-wrap');
+    var sl = document.getElementById('d-stats-label');
+    if (fw) fw.style.display = 'block';
+    if (ew) ew.style.display = 'grid';
+    if (sl) sl.textContent = 'Resumo geral — Bet365';
+    setTimeout(() => renderDiario(), 50);
+  }
+}
+
+// ── DIÁRIO ──────────────────────────────────────────────
+
+// Gráfico simples sem Chart.js
+function renderGrafico(dias) {
+  var canvas = document.getElementById('grafico-banca');
+  if (!canvas || dias.length === 0) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.offsetWidth || 800;
+  var H = canvas.offsetHeight || 200;
+  canvas.width = W;
+  canvas.height = H;
+  ctx.clearRect(0, 0, W, H);
+  
+  var values = dias.map(function(d) { return d.final; });
+  var min = Math.min.apply(null, values);
+  var max = Math.max.apply(null, values);
+  var range = max - min || 1;
+  var pad = 40;
+  
+  // Grid
+  ctx.strokeStyle = '#1f1f1f';
+  ctx.lineWidth = 1;
+  for (var i = 0; i <= 4; i++) {
+    var y = pad + (H - pad*2) * i / 4;
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W-pad, y); ctx.stroke();
+    var val = max - range * i / 4;
+    ctx.fillStyle = '#555';
+    ctx.font = '10px sans-serif';
+    ctx.fillText('R$' + val.toFixed(0), 2, y+4);
+  }
+  
+  // Linha
+  ctx.beginPath();
+  ctx.strokeStyle = '#a78bfa';
+  ctx.lineWidth = 2;
+  dias.forEach(function(d, i) {
+    var x = pad + (W - pad*2) * i / (dias.length - 1 || 1);
+    var y = pad + (H - pad*2) * (1 - (d.final - min) / range);
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  
+  // Pontos
+  dias.forEach(function(d, i) {
+    var x = pad + (W - pad*2) * i / (dias.length - 1 || 1);
+    var y = pad + (H - pad*2) * (1 - (d.final - min) / range);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI*2);
+    ctx.fillStyle = d.status === 'GREEN' ? '#34d399' : '#f87171';
+    ctx.fill();
+  });
+}
+
+let casaAtiva = 'bet365';
+
+function showDiario(casa, btn) {
+  casaAtiva = casa;
+  document.querySelectorAll('#tab-diario .d-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const isConsolidado = casa === 'consolidado';
+  document.getElementById('d-form-wrap').style.display = isConsolidado ? 'none' : 'block';
+  document.getElementById('d-export-wrap').style.display = isConsolidado ? 'none' : 'grid';
+  const labels = { bet365: 'Bet365', betano: 'Betano', consolidado: 'Consolidado (Bet365 + Betano)' };
+  document.getElementById('d-stats-label').textContent = 'Resumo geral — ' + labels[casa];
+  renderDiario();
+}
+
+function getKey(casa) { return 'fv_diario_' + casa + '_v1'; }
+
+function getDias(casa) {
+  try { return JSON.parse(localStorage.getItem(getKey(casa || casaAtiva))) || []; } catch { return []; }
+}
+
+function saveDias(dias, casa) {
+  localStorage.setItem(getKey(casa || casaAtiva), JSON.stringify(dias));
+}
+
+function fmt(n, decimals=2) {
+  if (n == null || isNaN(n)) return '—';
+  return n.toLocaleString('pt-BR', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
+function fmtDate(str) {
+  if (!str) return '—';
+  const [y,m,d] = str.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function registrarDia() {
+  const data     = document.getElementById('d-data').value;
+  const inicial  = parseFloat(document.getElementById('d-inicial').value);
+  const final_   = parseFloat(document.getElementById('d-final').value);
+  const deposito = parseFloat(document.getElementById('d-deposito').value) || 0;
+  const saque    = parseFloat(document.getElementById('d-saque').value) || 0;
+  const obs      = document.getElementById('d-obs').value.trim();
+
+  if (!data || isNaN(inicial) || isNaN(final_)) {
+    alert('Preencha data, valor inicial e valor final.'); return;
+  }
+
+  const resultado = final_ - inicial;
+  const pct = inicial > 0 ? (resultado / inicial) * 100 : 0;
+  const status = resultado >= 0 ? 'GREEN' : 'RED';
+
+  const dias = getDias();
+  dias.push({ data, inicial, final: final_, resultado, pct, status, deposito, saque, obs });
+  saveDias(dias);
+
+  document.getElementById('d-inicial').value = '';
+  document.getElementById('d-final').value = '';
+  document.getElementById('d-deposito').value = '';
+  document.getElementById('d-saque').value = '';
+  document.getElementById('d-obs').value = '';
+
+  renderDiario();
+}
+
+function deletarDia(idx) {
+  if (!confirm('Remover este dia?')) return;
+  const dias = getDias();
+  dias.splice(idx, 1);
+  saveDias(dias);
+  renderDiario();
+}
+
+function limparDiario() {
+  const nomes = { bet365: 'Bet365', betano: 'Betano' };
+  if (!confirm('Apagar todo o histórico da ' + nomes[casaAtiva] + '? Esta ação não pode ser desfeita.')) return;
+  localStorage.removeItem(getKey());
+  renderDiario();
+}
+
+function calcStats(dias) {
+  let bancaAtual = 0, ganhoTotal = 0, greens = 0, reds = 0;
+  let somaVal = 0, somaPct = 0, diasOp = 0;
+  let maiorGanho = -Infinity, maiorPerda = Infinity;
+  let maiorBanca = 0, totalSaques = 0;
+
+  dias.forEach(d => {
+    bancaAtual = d.final;
+    ganhoTotal += d.resultado;
+    if (d.status === 'GREEN') greens++; else reds++;
+    somaVal += d.resultado;
+    somaPct += d.pct;
+    diasOp++;
+    if (d.resultado > maiorGanho) maiorGanho = d.resultado;
+    if (d.resultado < maiorPerda) maiorPerda = d.resultado;
+    if (d.final > maiorBanca) maiorBanca = d.final;
+    totalSaques += (d.saque || 0);
+  });
+
+  const primeiroInicial = dias.length > 0 ? dias[0].inicial : 0;
+  const retornoTotal = primeiroInicial > 0 ? (ganhoTotal / primeiroInicial) * 100 : 0;
+  return { bancaAtual, ganhoTotal, greens, reds, diasOp, retornoTotal,
+    mediaVal: diasOp > 0 ? somaVal / diasOp : 0,
+    mediaPct: diasOp > 0 ? somaPct / diasOp : 0,
+    maiorGanho, maiorPerda, maiorBanca, totalSaques };
+}
+
+function renderDiario() {
+  let dias = [];
+  let isConsolidado = casaAtiva === 'consolidado';
+
+  if (isConsolidado) {
+    // Mescla os dois diários por data
+    const d365 = getDias('bet365');
+    const dbno = getDias('betano');
+    const byDate = {};
+    [...d365, ...dbno].forEach(d => {
+      if (!byDate[d.data]) byDate[d.data] = { data: d.data, resultado: 0, inicial: 0, final: 0, pct: 0, deposito: 0, saque: 0, obs: '' };
+      byDate[d.data].resultado += d.resultado;
+      byDate[d.data].deposito += (d.deposito || 0);
+      byDate[d.data].saque += (d.saque || 0);
+    });
+    // Recalcula banca consolidada em ordem cronológica
+    dias = Object.values(byDate).sort((a,b) => a.data.localeCompare(b.data));
+    let bancaAcum = 0;
+    dias.forEach((d, i) => {
+      const bancaAnterior = bancaAcum;
+      bancaAcum += d.resultado;
+      d.final = bancaAcum;
+      d.inicial = bancaAnterior;
+      d.status = d.resultado >= 0 ? 'GREEN' : 'RED';
+      d.pct = bancaAnterior > 0 ? (d.resultado / bancaAnterior) * 100 : 0;
+    });
+  } else {
+    dias = getDias();
+  }
+
+  const s = calcStats(dias);
+
+  const g = (id, val, cls) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = val;
+    if (cls) el.className = 'stat-value ' + cls;
+  };
+
+  g('st-banca', dias.length ? 'R$ ' + fmt(s.bancaAtual) : 'R$ —', 'purple');
+  g('st-ganho', dias.length ? (s.ganhoTotal >= 0 ? '+' : '') + 'R$ ' + fmt(s.ganhoTotal) : 'R$ —', s.ganhoTotal >= 0 ? 'green' : 'red');
+  g('st-retorno', dias.length ? (s.retornoTotal >= 0 ? '+' : '') + fmt(s.retornoTotal) + '%' : '—', s.retornoTotal >= 0 ? 'green' : 'red');
+  g('st-dias', s.diasOp || '—');
+  g('st-greens', s.greens || '—', 'green');
+  g('st-reds', s.reds || '—', 'red');
+  g('st-media-val', s.diasOp ? 'R$ ' + fmt(s.mediaVal) : '—', s.mediaVal >= 0 ? 'green' : 'red');
+  g('st-media-pct', s.diasOp ? fmt(s.mediaPct) + '%' : '—', s.mediaPct >= 0 ? 'green' : 'red');
+  g('st-maior-ganho', s.maiorGanho > -Infinity ? 'R$ ' + fmt(s.maiorGanho) : '—', 'green');
+  g('st-maior-perda', s.maiorPerda < Infinity && s.maiorPerda < 0 ? 'R$ ' + fmt(s.maiorPerda) : '—', 'red');
+  g('st-maior-banca', s.maiorBanca > 0 ? 'R$ ' + fmt(s.maiorBanca) : '—');
+  g('st-saques', s.totalSaques > 0 ? 'R$ ' + fmt(s.totalSaques) : '—');
+
+  // Tabela
+  const tbody = document.getElementById('d-tbody');
+  if (tbody) {
+    let acum = 0;
+    tbody.innerHTML = dias.map((d, i) => {
+      acum += d.resultado;
+      const isGreen = d.status === 'GREEN';
+      const delBtn = isConsolidado ? '' : `<button onclick="deletarDia(${i})" style="background:none;border:none;color:#555;cursor:pointer;font-size:14px;">✕</button>`;
+      return `<tr>
+        <td>${i+1}</td>
+        <td>${fmtDate(d.data)}</td>
+        <td>R$ ${fmt(d.inicial || 0)}</td>
+        <td>R$ ${fmt(d.final)}</td>
+        <td style="color:${isGreen?'#34d399':'#f87171'}">${isGreen?'+':''}R$ ${fmt(d.resultado)}</td>
+        <td style="color:${isGreen?'#34d399':'#f87171'}">${isGreen?'+':''}${fmt(d.pct)}%</td>
+        <td><span class="${isGreen?'pill-green':'pill-red'}">${d.status}</span></td>
+        <td>R$ ${fmt(acum)}</td>
+        <td>${d.deposito > 0 ? 'R$ '+fmt(d.deposito) : '—'}</td>
+        <td>${d.saque > 0 ? 'R$ '+fmt(d.saque) : '—'}</td>
+        <td style="color:#888;font-size:11px;">${d.obs || '—'}</td>
+        <td>${delBtn}</td>
+      </tr>`;
+    }).join('') || '<tr><td colspan="12" style="color:#444;text-align:center;padding:2rem;">Nenhum dia registrado ainda</td></tr>';
+  }
+
+  // Gráfico
+  setTimeout(function() { renderGrafico(dias); }, 50);
+}
+
+function exportarCSV() {
+  const dias = getDias();
+  if (dias.length === 0) { alert('Nenhum dado para exportar.'); return; }
+  const nomes = { bet365: 'Bet365', betano: 'Betano' };
+  let acum = 0;
+  const header = 'Dia;Data;Valor Inicial;Valor Final;Resultado (R$);Resultado (%);Status;Acumulado;Depósito;Saque;Observação\n';
+  const rows = dias.map((d, i) => {
+    acum += d.resultado;
+    return [i+1, fmtDate(d.data), fmt(d.inicial), fmt(d.final), fmt(d.resultado),
+      fmt(d.pct)+'%', d.status, fmt(acum),
+      d.deposito > 0 ? fmt(d.deposito) : '0',
+      d.saque > 0 ? fmt(d.saque) : '0', d.obs || ''].join(';');
+  }).join('\n');
+  const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'diario_' + (nomes[casaAtiva]||casaAtiva) + '_' + new Date().toISOString().split('T')[0] + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Preencher data de hoje por padrão
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Esconde todas as abas exceto over
+  ['under','am','anm','cv','fv','emp','o15','u15','regras','atualizacoes','diario'].forEach(function(id) {
+    var el = document.getElementById('tab-' + id);
+    if (el) el.style.display = 'none';
+  });
+  // Data de hoje
+  var inp = document.getElementById('d-data');
+  if (inp) inp.value = new Date().toISOString().split('T')[0];
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  var inp = document.getElementById('d-data');
+  if (inp) inp.value = new Date().toISOString().split('T')[0];
+});
+</script>
+</body>
+</html>
